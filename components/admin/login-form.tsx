@@ -37,7 +37,7 @@ export function LoginForm() {
       </div>
       {error && <p className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2">{error}</p>}
       <label className="block text-xs font-bold text-slate-700">Email
-        <input name="email" type="email" required autoComplete="email" defaultValue="admin@vivexatech.in" className="mt-1 w-full border border-slate-300 rounded-xl px-3 py-2.5 text-base" />
+        <input name="email" type="email" required autoComplete="email" defaultValue="caumbrellanetwork@gmail.com" className="mt-1 w-full border border-slate-300 rounded-xl px-3 py-2.5 text-base" />
       </label>
       <label className="block text-xs font-bold text-slate-700">Password
         <input name="password" type="password" required autoComplete="current-password" className="mt-1 w-full border border-slate-300 rounded-xl px-3 py-2.5 text-base" />
