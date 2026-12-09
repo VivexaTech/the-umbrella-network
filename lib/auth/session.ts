@@ -6,8 +6,19 @@ import { cookies } from "next/headers";
 export const ADMIN_ACCESS_COOKIE = "sb-admin-access";
 export const ADMIN_REFRESH_COOKIE = "sb-admin-refresh";
 
-export const ADMIN_USER_ID = process.env.ADMIN_USER_ID || "0e7b55a7-83a2-410a-8849-e667a13395cc";
-export const ADMIN_EMAIL = (process.env.ADMIN_USER_EMAIL || "admin@vivexatech.in").toLowerCase();
+export const ADMIN_USER_ID = process.env.ADMIN_USER_ID || "2c8849e9-16fd-44c1-bafb-a1dcde2227a5";
+export const ADMIN_EMAIL = (process.env.ADMIN_USER_EMAIL || "caumbrellanetwork@gmail.com").toLowerCase();
+export const ALLOWED_ADMIN_EMAILS = Array.from(
+  new Set(
+    [
+      ...(process.env.ADMIN_USER_EMAILS || "").split(","),
+      process.env.ADMIN_USER_EMAIL || "",
+      "caumbrellanetwork@gmail.com",
+    ]
+      .map((email) => email.trim().toLowerCase())
+      .filter(Boolean)
+  )
+);
 
 export type AdminSession = {
   id: string;
@@ -35,7 +46,7 @@ function authClient() {
 
 export function isAdminUser(user: Pick<User, "id" | "email"> | null | undefined) {
   if (!user?.email) return false;
-  return user.id === ADMIN_USER_ID && user.email.toLowerCase() === ADMIN_EMAIL;
+  return ALLOWED_ADMIN_EMAILS.includes(user.email.toLowerCase());
 }
 
 export function sessionCookieOptions(request?: Request, maxAge = 60 * 60 * 24 * 7) {
